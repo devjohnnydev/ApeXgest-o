@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Materiais{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2><i class="bi bi-box-seam"></i> Materiais</h2>
+            <a href="{{ url_for('materiais.novo') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Novo Material
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Categoria</th>
+                                <th>Unidade</th>
+                                <th>% PVC</th>
+                                <th>% Sucata</th>
+                                <th>Aproveitamento</th>
+                                <th class="text-end">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for material in materiais %}
+                            <tr>
+                                <td><strong>{{ material.nome }}</strong></td>
+                                <td><span class="badge bg-secondary">{{ material.categoria.nome }}</span></td>
+                                <td>{{ material.unidade_medida }}</td>
+                                <td>{{ material.percentual_pvc }}%</td>
+                                <td>{{ material.percentual_sucata }}%</td>
+                                <td><span class="badge bg-success">{{ material.get_percentual_aproveitamento() }}%</span></td>
+                                <td class="text-end">
+                                    <a href="{{ url_for('materiais.editar', id=material.id) }}" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="7" class="text-center text-muted">Nenhum material cadastrado</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

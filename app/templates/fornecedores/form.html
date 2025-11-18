@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Editar' if fornecedor else 'Novo' }} Fornecedor{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-lg-8 mx-auto">
+        <h2><i class="bi bi-people"></i> {{ 'Editar' if fornecedor else 'Novo' }} Fornecedor</h2>
+        
+        <div class="card mt-3">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label for="nome" class="form-label">Nome *</label>
+                            <input type="text" class="form-control" id="nome" name="nome" 
+                                   value="{{ fornecedor.nome if fornecedor else '' }}" required>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="tipo_pessoa" class="form-label">Tipo *</label>
+                            <select class="form-select" id="tipo_pessoa" name="tipo_pessoa" required>
+                                <option value="CPF" {{ 'selected' if fornecedor and fornecedor.tipo_pessoa == 'CPF' else '' }}>CPF</option>
+                                <option value="CNPJ" {{ 'selected' if fornecedor and fornecedor.tipo_pessoa == 'CNPJ' else '' }}>CNPJ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="documento" class="form-label">CPF/CNPJ *</label>
+                            <input type="text" class="form-control" id="documento" name="documento" 
+                                   value="{{ fornecedor.documento if fornecedor else '' }}" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="telefone" class="form-label">Telefone</label>
+                            <input type="text" class="form-control" id="telefone" name="telefone" 
+                                   value="{{ fornecedor.telefone if fornecedor else '' }}">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" 
+                               value="{{ fornecedor.email if fornecedor else '' }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="endereco" class="form-label">Endereço</label>
+                        <input type="text" class="form-control" id="endereco" name="endereco" 
+                               value="{{ fornecedor.endereco if fornecedor else '' }}">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label for="cidade" class="form-label">Cidade</label>
+                            <input type="text" class="form-control" id="cidade" name="cidade" 
+                                   value="{{ fornecedor.cidade if fornecedor else '' }}">
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="estado" class="form-label">UF</label>
+                            <input type="text" class="form-control" id="estado" name="estado" maxlength="2"
+                                   value="{{ fornecedor.estado if fornecedor else '' }}">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="observacoes" class="form-label">Observações</label>
+                        <textarea class="form-control" id="observacoes" name="observacoes" rows="3">{{ fornecedor.observacoes if fornecedor else '' }}</textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('fornecedores.listar') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Voltar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Salvar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard BI{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-12">
+        <h2><i class="bi bi-graph-up"></i> Dashboard - Business Intelligence</h2>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <i class="bi bi-funnel"></i> Filtro de Período
+            </div>
+            <div class="card-body">
+                <form id="filtroForm" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Data Início</label>
+                        <input type="date" class="form-control" id="data_inicio" name="data_inicio">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Data Fim</label>
+                        <input type="date" class="form-control" id="data_fim" name="data_fim">
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-search"></i> Atualizar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <h4 class="mt-4">Visão Geral</h4>
+        <div class="row" id="cardsContainer">
+            <div class="col-md-3">
+                <div class="card stat-card primary">
+                    <div class="card-body">
+                        <p class="text-muted">Total Comprado</p>
+                        <h3 id="totalComprado">-</h3>
+                        <small>R$</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card success">
+                    <div class="card-body">
+                        <p class="text-muted">Peso Bruto</p>
+                        <h3 id="pesoBruto">-</h3>
+                        <small>kg</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card warning">
+                    <div class="card-body">
+                        <p class="text-muted">Peso Líquido</p>
+                        <h3 id="pesoLiquido">-</h3>
+                        <small>kg</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card info">
+                    <div class="card-body">
+                        <p class="text-muted">Margem Média</p>
+                        <h3 id="margemMedia">-</h3>
+                        <small>%</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        Valor por Categoria (R$)
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="chartCategoriasBarras"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        Distribuição por Categoria
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="chartCategoriasPizza"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="mt-4">Custo × Margem</h4>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        Evolução Temporal
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="chartEvolucao"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        Análise por Material
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm" id="tabelaMateriais">
+                                <thead>
+                                    <tr>
+                                        <th>Material</th>
+                                        <th>Custo Médio (R$/kg)</th>
+                                        <th>Venda Média (R$/kg)</th>
+                                        <th>Margem Média (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="mt-4">Fornecedores</h4>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        Top 5 por Valor (R$)
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="chartFornecedoresValor"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        Top 5 por Quantidade (kg)
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="chartFornecedoresQuantidade"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        Comparativo de Preços por Fornecedor
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="chartPrecoMedio"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

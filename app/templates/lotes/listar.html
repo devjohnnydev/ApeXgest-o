@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Lotes Processados{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2><i class="bi bi-boxes"></i> Lotes Processados</h2>
+            <a href="{{ url_for('lotes.novo') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Novo Lote
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Data</th>
+                                <th>Material</th>
+                                <th>Peso Bruto Total</th>
+                                <th>Peso Líquido Total</th>
+                                <th>Custo Total</th>
+                                <th>Margem</th>
+                                <th>Preço Venda</th>
+                                <th class="text-end">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for lote in lotes %}
+                            <tr>
+                                <td><strong>#{{ lote.id }}</strong></td>
+                                <td>{{ lote.data_processamento.strftime('%d/%m/%Y') }}</td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ lote.material.categoria.nome }}</span><br>
+                                    {{ lote.material.nome }}
+                                </td>
+                                <td>{{ "%.2f"|format(lote.peso_bruto_total_kg) }} kg</td>
+                                <td>{{ "%.2f"|format(lote.peso_liquido_total_kg) }} kg</td>
+                                <td>R$ {{ "%.2f"|format(lote.custo_total) }}</td>
+                                <td><span class="badge bg-info">{{ "%.1f"|format(lote.margem_percentual) }}%</span></td>
+                                <td>R$ {{ "%.2f"|format(lote.preco_venda_estimado) if lote.preco_venda_estimado else '-' }}</td>
+                                <td class="text-end">
+                                    <a href="{{ url_for('lotes.detalhes', id=lote.id) }}" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> Detalhes
+                                    </a>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="9" class="text-center text-muted">Nenhum lote processado</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

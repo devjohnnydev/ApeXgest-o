@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Categorias de Materiais{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2><i class="bi bi-tags"></i> Categorias de Materiais</h2>
+            <a href="{{ url_for('materiais.nova_categoria') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Nova Categoria
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Descrição</th>
+                                <th>Aproveitamento Padrão</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for categoria in categorias %}
+                            <tr>
+                                <td><strong>{{ categoria.nome }}</strong></td>
+                                <td>{{ categoria.descricao or '-' }}</td>
+                                <td><span class="badge bg-info">{{ categoria.percentual_aproveitamento_padrao }}%</span></td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center text-muted">Nenhuma categoria cadastrada</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

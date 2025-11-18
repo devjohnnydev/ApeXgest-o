@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Acesso Negado{% endblock %}
+
+{% block content %}
+<div class="row mt-5">
+    <div class="col-md-6 mx-auto">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-shield-x"></i> Acesso Negado
+                </h4>
+            </div>
+            <div class="card-body">
+                <h5>Permissão Insuficiente</h5>
+                <p class="text-muted">
+                    Você não tem permissão para exportar dados de compras. 
+                    Esta funcionalidade está disponível apenas para usuários com perfil <strong>ADMIN</strong> ou <strong>PCP</strong>.
+                </p>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i>
+                    <strong>Seu perfil atual:</strong> {{ current_user.perfil }}
+                </div>
+                
+                <hr>
+                
+                <p class="mb-0">
+                    <strong>O que você pode fazer:</strong>
+                </p>
+                <ul>
+                    <li>Visualizar a lista de compras</li>
+                    <li>Registrar novas compras</li>
+                    <li>Criar e gerenciar lotes</li>
+                </ul>
+                
+                <div class="mt-4">
+                    <a href="{{ url_for('compras.listar') }}" class="btn btn-primary">
+                        <i class="bi bi-arrow-left"></i> Voltar para Compras
+                    </a>
+                    <a href="{{ url_for('main.index') }}" class="btn btn-secondary">
+                        <i class="bi bi-house"></i> Ir para Início
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

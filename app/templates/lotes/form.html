@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Novo Lote{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-lg-10 mx-auto">
+        <h2><i class="bi bi-boxes"></i> Novo Lote Processado</h2>
+        
+        <div class="card mt-3">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="data_processamento" class="form-label">Data de Processamento *</label>
+                            <input type="date" class="form-control" id="data_processamento" name="data_processamento" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="material_id" class="form-label">Material *</label>
+                            <select class="form-select" id="material_id" name="material_id" required>
+                                <option value="">Selecione...</option>
+                                {% for m in materiais %}
+                                <option value="{{ m.id }}">{{ m.nome }} ({{ m.categoria.nome }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="margem_percentual" class="form-label">Margem (%)</label>
+                        <input type="number" class="form-control" id="margem_percentual" name="margem_percentual" 
+                               step="0.1" min="0" value="20">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Compras Disponíveis (não processadas)</label>
+                        <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                            <table class="table table-sm table-hover">
+                                <thead class="table-light sticky-top">
+                                    <tr>
+                                        <th><input type="checkbox" id="selectAll"></th>
+                                        <th>Data</th>
+                                        <th>Fornecedor</th>
+                                        <th>Material</th>
+                                        <th>Peso Bruto</th>
+                                        <th>Peso Líquido</th>
+                                        <th>Valor</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for compra in compras_disponiveis %}
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" name="compras_ids" value="{{ compra.id }}" 
+                                                   class="compra-checkbox">
+                                        </td>
+                                        <td>{{ compra.data_compra.strftime('%d/%m/%Y') }}</td>
+                                        <td>{{ compra.fornecedor.nome }}</td>
+                                        <td>{{ compra.material.nome }}</td>
+                                        <td>{{ "%.2f"|format(compra.peso_bruto_kg) }} kg</td>
+                                        <td>{{ "%.2f"|format(compra.peso_liquido_kg) }} kg</td>
+                                        <td>R$ {{ "%.2f"|format(compra.valor_total_bruto) }}</td>
+                                    </tr>
+                                    {% else %}
+                                    <tr>
+                                        <td colspan="7" class="text-center text-muted">
+                                            Nenhuma compra disponível para processamento
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <small class="text-muted">Selecione as compras que deseja agrupar neste lote</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="observacoes" class="form-label">Observações</label>
+                        <textarea class="form-control" id="observacoes" name="observacoes" rows="2"></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('lotes.listar') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Voltar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Criar Lote
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('selectAll').addEventListener('change', function() {
+    const checkboxes = document.querySelectorAll('.compra-checkbox');
+    checkboxes.forEach(cb => cb.checked = this.checked);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Nova Compra{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-lg-8 mx-auto">
+        <h2><i class="bi bi-cart-check"></i> Nova Compra</h2>
+        
+        <div class="card mt-3">
+            <div class="card-body">
+                <form method="POST" id="compraForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="data_compra" class="form-label">Data da Compra *</label>
+                            <input type="date" class="form-control" id="data_compra" name="data_compra" 
+                                   value="{{ compra.data_compra if compra else '' }}" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="fornecedor_id" class="form-label">Fornecedor *</label>
+                            <select class="form-select" id="fornecedor_id" name="fornecedor_id" required>
+                                <option value="">Selecione...</option>
+                                {% for f in fornecedores %}
+                                <option value="{{ f.id }}">{{ f.nome }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="material_id" class="form-label">Material *</label>
+                        <select class="form-select" id="material_id" name="material_id" required>
+                            <option value="">Selecione...</option>
+                            {% for m in materiais %}
+                            <option value="{{ m.id }}" 
+                                    data-aproveitamento="{{ m.get_percentual_aproveitamento() }}"
+                                    data-categoria="{{ m.categoria.nome }}">
+                                {{ m.nome }} ({{ m.categoria.nome }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="peso_bruto_kg" class="form-label">Peso Bruto (kg) *</label>
+                            <input type="number" class="form-control" id="peso_bruto_kg" name="peso_bruto_kg" 
+                                   step="0.01" min="0.01" required>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="preco_por_kg_bruto" class="form-label">Preço/kg Bruto (R$) *</label>
+                            <input type="number" class="form-control" id="preco_por_kg_bruto" name="preco_por_kg_bruto" 
+                                   step="0.01" min="0.01" required>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="margem_percentual" class="form-label">Margem (%) *</label>
+                            <input type="number" class="form-control" id="margem_percentual" name="margem_percentual" 
+                                   step="0.1" min="0" value="20" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="percentual_aproveitamento_custom" class="form-label">
+                            Aproveitamento Customizado (%)
+                        </label>
+                        <input type="number" class="form-control" id="percentual_aproveitamento_custom" 
+                               name="percentual_aproveitamento_custom" step="0.1" min="0" max="100"
+                               placeholder="Deixe em branco para usar o padrão do material">
+                        <small class="text-muted">Preencha apenas se quiser sobrescrever o percentual padrão do material</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="observacoes" class="form-label">Observações</label>
+                        <textarea class="form-control" id="observacoes" name="observacoes" rows="2"></textarea>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="bi bi-calculator"></i> <strong>Cálculos Automáticos:</strong>
+                        <ul class="mb-0 mt-2">
+                            <li>Peso Líquido = Peso Bruto × (Aproveitamento / 100)</li>
+                            <li>Valor Total = Peso Bruto × Preço/kg Bruto</li>
+                            <li>Custo/kg Líquido = Valor Total / Peso Líquido</li>
+                            <li>Preço Venda Sugerido = Custo/kg Líquido × (1 + Margem / 100)</li>
+                        </ul>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('compras.listar') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Voltar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Registrar Compra
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

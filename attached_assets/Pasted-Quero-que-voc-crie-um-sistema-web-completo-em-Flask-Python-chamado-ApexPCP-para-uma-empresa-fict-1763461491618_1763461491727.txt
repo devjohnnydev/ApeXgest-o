@@ -1,0 +1,358 @@
+Quero que você crie um sistema web completo em Flask (Python) chamado ApexPCP, para uma empresa fictícia chamada Apex, que faz gestão de insumos e sucata eletrônica (principalmente fio de cobre, disjuntores e outros materiais).
+
+TECNOLOGIAS E RESTRIÇÕES
+
+Backend em Python 3 + Flask (sem usar React).
+
+Templates com Flask + Jinja2.
+
+Front-end usando HTML5, CSS3, Bootstrap 5 e JavaScript simples.
+
+Para gráficos de BI, use Chart.js ou biblioteca JS semelhante, sem React.
+
+Banco de dados SQLite (via SQLAlchemy ou similar).
+
+Estrutura organizada em blueprints ou módulos (ex.: auth, core, compras, dashboard).
+
+Crie um projeto pronto para rodar no Replit, com:
+
+main.py ou app.py como entrypoint.
+
+requirements.txt com todas as dependências.
+
+Pastas: templates/, static/css/, static/js/.
+
+CONTEXTO DO NEGÓCIO
+
+A Apex compra:
+
+Fios de cobre (com capa de PVC, sucata de fio em geral).
+
+Disjuntores.
+
+Sucata eletrônica em geral (placas, cabos, etc.).
+
+Ela precisa:
+
+Controlar o valor de compra de cada material.
+
+Calcular o valor real do cobre após descontar o PVC (no caso dos fios).
+
+Ter BI de gestão (dashboards) com:
+
+Percentual de compras por tipo de material.
+
+Margem de lucro.
+
+Preço de custo.
+
+Preço bruto total.
+
+Produção (quantidade processada, quantidade de cobre aproveitada, etc.).
+
+MODELO DE DADOS (SUGESTÃO)
+
+Implemente modelos usando SQLAlchemy (ou equivalente):
+
+Usuário (User)
+
+id
+
+nome
+
+email (único)
+
+senha (hash)
+
+perfil (enum ou string: ADMIN, PCP, OPERACIONAL)
+
+Campos padrão de autenticação.
+
+Fornecedor (Fornecedor)
+
+id
+
+nome
+
+tipo_pessoa (CPF ou CNPJ)
+
+documento (cpf/cnpj)
+
+telefone
+
+email
+
+endereco
+
+cidade, estado
+
+Campo opcional “observações”.
+
+Categoria de Material (CategoriaMaterial)
+
+id
+
+nome (ex.: "Fio de cobre", "Disjuntor", "Placa eletrônica")
+
+descricao
+
+Campos de parâmetro de aproveitamento padrão, por exemplo:
+
+percentual_aproveitamento_padrao (ex.: % médio de cobre ou metal aproveitável).
+
+Material (Material)
+
+id
+
+nome
+
+categoria_id (FK para CategoriaMaterial)
+
+unidade_medida (kg, unidade, etc.)
+
+percentual_pvc (para fios de cobre, ex.: 20% PVC, 80% cobre)
+
+percentual_sucata ou outro parâmetro de perda, se necessário.
+
+Compra (Compra)
+
+id
+
+data_compra
+
+fornecedor_id (FK)
+
+usuario_id (quem lançou a compra)
+
+material_id (FK)
+
+peso_bruto_kg (peso com PVC ou com sucata)
+
+preco_por_kg_bruto
+
+valor_total_bruto (peso_bruto_kg * preco_por_kg_bruto)
+
+percentual_pvc_utilizado (caso queira sobrescrever o padrão do material)
+
+peso_liquido_kg (cálculo automático: peso de cobre/sucata aproveitável)
+
+preco_custo_por_kg_liquido (cálculo automático)
+
+preco_venda_por_kg_sugerido (campo configurável ou calculado com base na margem)
+
+margem_percentual (calculada)
+
+Lote Processado (LoteProcessado)
+
+id
+
+data_processamento
+
+material_id
+
+peso_bruto_total_kg
+
+peso_liquido_total_kg (cobre ou metal útil obtido)
+
+custo_total
+
+preco_venda_estimado
+
+margem_percentual
+
+Relacionar um lote a várias compras (tabela de associação) ou simplificar associando por material e data.
+
+REGRAS DE NEGÓCIO IMPORTANTES
+
+Cálculo do peso de cobre (fio com PVC)
+
+Entrada: peso_bruto_kg, percentual_pvc (ex.: 20%).
+
+Fórmula:
+
+peso_liquido_kg = peso_bruto_kg * (1 - (percentual_pvc / 100)).
+
+Cálculo do preço de custo real por kg de cobre
+
+preco_custo_por_kg_liquido = valor_total_bruto / peso_liquido_kg.
+
+Margem de lucro
+
+Permitir que o usuário informe a margem desejada (ex.: 20%).
+
+preco_venda_por_kg_sugerido = preco_custo_por_kg_liquido * (1 + margem/100).
+
+Guardar também a margem real quando houver valor de venda real.
+
+Materiais diversos (disjuntores, sucata eletrônica)
+
+Para outros materiais, usar um percentual de aproveitamento configurável na categoria ou no material:
+
+Ex.: um disjuntor rende 60% de metal útil.
+
+Usar lógica similar de conversão de peso bruto → peso líquido aproveitável.
+
+FUNCIONALIDADES DO SISTEMA
+1. Autenticação e Perfis
+
+Tela de login e logout.
+
+Seed inicial para criar um usuário ADMIN padrão.
+
+Perfis com permissões básicas:
+
+ADMIN: gerencia usuários, fornecedores, materiais, categorias e vê todos os dashboards.
+
+PCP: registra compras, processamentos e acessa dashboards de produção.
+
+OPERACIONAL: registra apenas compras e lotes (sem acesso a cadastros avançados).
+
+2. Cadastro de Fornecedores
+
+Tela para:
+
+Listar fornecedores.
+
+Criar novo fornecedor.
+
+Editar / excluir.
+
+Validação básica de CPF/CNPJ (pode ser simplificada).
+
+3. Cadastro de Categorias e Materiais
+
+Cadastro de Categorias (fio de cobre, disjuntor, placas etc.).
+
+Cadastro de Materiais:
+
+Nome, categoria, unidade, percentuais padrão (pvc, aproveitamento, etc.).
+
+4. Registro de Compras
+
+Tela de Nova Compra:
+
+Selecionar fornecedor, material.
+
+Informar data, peso bruto (kg), preço por kg.
+
+Permitir informar ou ajustar o percentual de PVC ou percentual de aproveitamento.
+
+Sistema calcula automaticamente:
+
+Peso líquido (kg aproveitável).
+
+Valor total bruto.
+
+Preço de custo por kg líquido.
+
+Listagem de compras com filtros por:
+
+Período (data inicial e final).
+
+Fornecedor.
+
+Categoria de material.
+
+Material.
+
+Exportação de dados de compra em CSV para integração com ferramentas externas (ex.: Power BI).
+
+5. Lotes Processados
+
+Tela para criar um lote a partir de compras existentes:
+
+Selecionar várias compras de um determinado material.
+
+Calcular peso bruto total, peso líquido total e custo total.
+
+Guardar:
+
+Lote (data, material, resumo de valores).
+
+Cálculo da margem e preço de venda estimado por kg.
+
+DASHBOARDS / BI DE GESTÃO (SEM REACT)
+
+Crie uma seção “Dashboard / BI” com pelo menos as seguintes visões:
+
+Visão Geral
+
+Resumo em cards:
+
+Total comprado no mês (R$).
+
+Total de peso bruto comprado (kg).
+
+Total de peso líquido de cobre/metal obtido (kg).
+
+Margem média (%).
+
+Gráfico de barras: valor total comprado por categoria de material (no período selecionado).
+
+Gráfico de pizza: percentual de compras por categoria (em R$ ou kg).
+
+Custo x Margem
+
+Gráfico de linha mostrando:
+
+Evolução do preço de custo por kg líquido ao longo do tempo.
+
+Evolução da margem de lucro por período (ex.: por mês).
+
+Tabela com:
+
+Material, custo médio, preço de venda estimado, margem média.
+
+Fornecedores
+
+Ranking de fornecedores:
+
+Top 5 fornecedores por valor comprado.
+
+Top 5 por quantidade (kg).
+
+Mostrar indicadores:
+
+Preço médio por kg comprado de cada fornecedor (para comparação).
+
+Filtros Gerais
+
+Todos os dashboards devem aceitar filtros simples:
+
+Período (data inicial/final).
+
+Categoria / Material.
+
+Fornecedor.
+
+Implemente os dashboards usando rotas em Flask que retornam JSON (para alimentar gráficos Chart.js) e templates HTML que consomem esses dados com JavaScript simples.
+
+UX / INTERFACE
+
+Layout limpo, estilo administrativo:
+
+Navbar superior com logo “ApexPCP” e links: “Compras”, “Fornecedores”, “Materiais”, “Lotes”, “Dashboard”, “Sair”.
+
+Sidebar opcional para navegação interna.
+
+Use Bootstrap 5 para formulários, tabelas, cards e grid.
+
+Validações amigáveis em formulário (com mensagens de erro claras).
+
+OUTROS DETALHES TÉCNICOS
+
+Configure o app Flask seguindo boas práticas:
+
+Crie uma função create_app() se possível.
+
+Use flask_login (ou equivalente) para autenticação.
+
+Inclua no README (ou em comentários no código):
+
+Passo a passo para rodar o projeto no Replit.
+
+Comandos básicos:
+
+Instalação de dependências.
+
+Execução do servidor.

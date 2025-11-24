@@ -47,7 +47,7 @@ Sistema web completo desenvolvido em Flask para gestão de compras e processamen
 - **Gráficos**: Chart.js 4.0
 - **Banco de Dados**: SQLite
 
-## 🏃 Como Executar no Replit
+## 🏃 Como Executar 
 
 1. **Instalação de Dependências**
    ```bash
